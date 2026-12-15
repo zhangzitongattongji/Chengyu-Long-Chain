@@ -1,0 +1,11 @@
+{
+  "name": "pwxcoo/chinese-xinhua",
+  "url": "https://github.com/pwxcoo/chinese-xinhua",
+  "rawUrl": "https://raw.githubusercontent.com/pwxcoo/chinese-xinhua/master/data/idiom.json",
+  "license": "MIT (Copyright (c) 2018 PWXCOO)",
+  "downloadedAt": "2026-11-28",
+  "rawCount": 30895,
+  "count": 29502,
+  "rawSha256": "1d4b4f454ce1c416d6a1ab2369d6e66c0ff99e04390172eef70790499e21ce19",
+  "notice": "Data collected from public websites by the repository author; not an official authoritative dictionary. Keep the original MIT license. This application retains unique four-Han-character entries; admission to this project dictionary is the game rule, not a claim that other expressions are invalid."
+}

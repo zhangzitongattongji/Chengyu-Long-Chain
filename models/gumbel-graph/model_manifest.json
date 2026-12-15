@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "modelId": "gumbel-graph-full",
+  "objectiveVersion": "chain-length-v1",
+  "protocolVersion": 2,
+  "encoderVersion": "gumbel-graph-edge-v1",
+  "rulesVersion": "idiom-chain-v1",
+  "dictionaryId": "full",
+  "vocabHash": "28759d3bfff8b497c68f92e751748bde5253ed8a773979991e4969c4dc95732f",
+  "charHash": "5cb8a50f4a99ac00d822e5478f71e52c9ecfffa6b8569984114cc7ce8ba7c3f7",
+  "wordCount": 29502,
+  "characterCount": 4846,
+  "network": {
+    "arch": "gumbel-graph-v1",
+    "wordCount": 29502,
+    "characterCount": 4846,
+    "featureDim": 12,
+    "embedDim": 48,
+    "hiddenDim": 128,
+    "dualRoleHeads": true
+  },
+  "planning": {
+    "halvingTopM": 8,
+    "cVisit": 8.0,
+    "cScale": 1.0
+  },
+  "trainedIteration": 100,
+  "trainedStep": 1970
+}

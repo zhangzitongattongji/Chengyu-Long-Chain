@@ -1,0 +1,26 @@
+.local/
+node_modules/
+*.log
+exports/
+.venv/
+__pycache__/
+*.pyc
+runs/
+models/*/training_state.pt
+
+# 汇报材料 / 模板（不纳入代码仓库）
+*.pptx
+*.docx
+
+.env*
+.venv*/
+.vscode/
+.idea/
+.ipynb_checkpoints/
+*.pem
+*.key
+*.zip
+*.pt
+!models/gumbel-graph/model_weights.pt
+.DS_Store
+Thumbs.db

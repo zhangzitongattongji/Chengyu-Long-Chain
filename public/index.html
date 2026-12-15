@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e35">
+  <title>字有回响 · 成语接龙续航版</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8M12 8v8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 16h.01"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 2 3h3l1-3 3-1 2-3-2-2 1-3-2-3-3 1-2-3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3ZM20 3v4M18 5h4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M19 11a7 7 0 0 0-12-5L4 9m16 6-3 3a7 7 0 0 1-12-5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C7 2 2 7 5 15s15 6 15-12ZM4 21 15 9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</defs></svg>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#play" aria-label="字有回响首页"><span class="brand-seal">字</span><span><strong>字有回响</strong><small>成语接龙 · 续航版</small></span></a>
+    <div class="nav-caption">你的文字游乐场</div>
+    <nav class="navigation" aria-label="主要导航">
+      <button class="nav-item active" data-view="play" aria-current="page"><svg class="icon"><use href="#i-game"/></svg><span>接龙对弈</span><span class="nav-dot"></span></button>
+      <button class="nav-item" data-view="dictionary"><svg class="icon"><use href="#i-book"/></svg><span>成语词典</span></button>
+      <button class="nav-item" data-view="help"><svg class="icon"><use href="#i-help"/></svg><span>玩法说明</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="note-leaf"><svg class="icon"><use href="#i-leaf"/></svg></span><p>一字相承<br>万语生趣</p><small>在熟悉的文字里，<br>发现下一种可能。</small></div>
+    <div class="sidebar-bottom"><button class="nav-item" id="settings-button"><svg class="icon"><use href="#i-settings"/></svg><span>算法与模型状态</span></button><div class="sidebar-version"><span id="version">本地应用</span><span>用字，交个朋友</span></div></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header"><div><div class="eyebrow">尽量把接龙续下去</div><h1 id="page-title">这一局，能接多远？</h1></div><button class="mode-badge" id="mode-badge" aria-label="查看当前算法与模型状态"><span class="status-dot"></span><span id="mode-label">本地词库模式</span></button></header>
+
+    <section id="view-play" class="view-panel">
+      <div class="game-layout">
+        <div class="board-column">
+          <section class="current-card" aria-labelledby="current-label">
+            <div class="card-heading"><span class="small-label" id="current-label"><span class="tiny-square"></span>当前成语</span><span class="round-label" id="round-label">准备开始</span></div>
+            <div class="current-pinyin" id="current-pinyin">YI ZI XIANG CHENG · WAN YU SHENG QU</div>
+            <div class="current-word" id="current-word"><span>一</span><span>字</span><span>相</span><span class="last-character">承</span></div>
+            <p class="current-explanation" id="current-explanation">正在准备你的成语词库…</p>
+            <div class="current-divider"></div>
+            <div class="turn-line"><span class="turn-copy" id="turn-copy">等待开局成语</span><span class="difficulty-tag" id="difficulty-tag">策略对弈</span></div>
+            <div class="card-watermark" aria-hidden="true">续</div>
+          </section>
+
+          <section class="input-panel" aria-label="出招区域">
+            <form id="move-form" autocomplete="off"><label for="move-input" class="input-label" id="input-label">接下来，轮到你了</label><div class="move-input-row"><input id="move-input" maxlength="20" placeholder="输入四字成语" spellcheck="false" aria-describedby="move-error input-help" disabled><button type="submit" class="button primary" id="move-button" data-busy-disable disabled>出招</button></div><div class="input-footer"><span id="input-help">首尾同字 · 不可重复 · Enter 出招</span><button type="button" class="text-button" id="hint-button" data-busy-disable><svg class="icon"><use href="#i-spark"/></svg>给点提示</button></div><p class="inline-error" id="move-error" role="alert" hidden></p></form>
+          </section>
+
+          <section class="history-panel" aria-labelledby="history-title"><div class="section-heading"><h2 id="history-title">这一局的字迹 <span id="history-count">0 步</span></h2><button class="icon-text-button" id="export-button" title="导出本局记录"><svg class="icon"><use href="#i-download"/></svg>导出</button></div><div class="history-list" id="history-list" aria-live="polite"><div class="empty-state">让第一个成语，落在这里。</div></div></section>
+        </div>
+
+        <aside class="game-aside">
+          <section class="match-card"><div class="section-heading"><h2>本局步数</h2><span class="live-label" id="game-status-label">准备中</span></div><div class="opponents"><div class="opponent"><div class="avatar player-avatar">你</div><strong>你</strong></div><span class="versus">轮流接</span><div class="opponent"><div class="avatar ai-avatar"><svg class="icon"><use href="#i-spark"/></svg></div><strong>接龙搭子</strong><small id="opponent-subtitle">词库策略</small></div></div><div class="match-metrics"><div><strong id="player-moves">0</strong><span>你的出招</span></div><div><strong id="chain-length">0</strong><span>总接龙步数</span></div></div><button class="button secondary full-width" id="new-game-button" data-busy-disable><svg class="icon"><use href="#i-refresh"/></svg>另开一局</button><button class="text-button resign-button" id="resign-button" data-busy-disable>结束本局</button></section>
+          <section class="insight-card"><div class="section-heading"><h2><svg class="icon"><use href="#i-spark"/></svg><span id="insight-title">落子有因</span></h2></div><p id="decision-reason">搭子会根据词库和当前局面选择成语。每次出招后，可以在这里看看它的依据。</p><div class="insight-footer" id="decision-footer">有据可查，才接得踏实</div></section>
+          <section class="hint-card" id="hint-card" hidden><div class="section-heading"><h2>给你一点灵感</h2><button class="icon-button" id="close-hints" aria-label="收起提示"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="muted">点击一个成语填入输入框。</p><div id="hint-list"></div></section>
+          <section class="stats-card"><div class="section-heading"><h2>接龙纪录</h2></div><div class="personal-stats"><div><strong id="stat-games">0</strong><span>自然结束</span></div><div><strong id="stat-average">0</strong><span>平均步数</span></div><div><strong id="stat-best">0</strong><span>最长步数</span></div></div></section>
+          <div class="dictionary-note"><svg class="icon"><use href="#i-book"/></svg><span>收录 <strong id="dictionary-count">—</strong> 条四字成语<br><small>本局以收录词库为准</small></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-dictionary" class="view-panel" hidden><div class="dictionary-header"><div><h2>每个成语，都有来处。</h2><p class="muted">查一个词，也为下一次出招攒一点灵感。</p></div><div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="dictionary-search" type="search" placeholder="搜索成语或其中的汉字" aria-label="搜索成语" autocomplete="off"></div></div><div class="dictionary-result-count" id="dictionary-result-count"></div><div class="dictionary-grid" id="dictionary-grid"><div class="empty-state">正在打开词典…</div></div><div class="pagination"><button class="button secondary" id="previous-page">上一页</button><span id="page-number">第 1 页</span><button class="button secondary" id="next-page">下一页</button></div><p class="source-note" id="dictionary-source"></p></section>
+
+    <section id="view-help" class="view-panel" hidden><div class="help-intro"><span class="help-seal">续</span><div><h2>一个尾字，开启下一句。</h2><p>你和搭子轮流接，试着把接龙续得更长。</p></div></div><div class="help-grid"><article class="help-card"><span class="help-icon"><svg class="icon"><use href="#i-game"/></svg></span><h3>怎么接？</h3><p>使用当前词库收录的四字成语。后一条的首字，必须与前一条的末字完全相同。本局用过的成语不能再次使用。</p><div class="example-chain">一心一<span>意</span><i>·</i><span>意</span>气风<span>发</span><i>·</i><span>发</span>扬光大</div><p class="help-small">当前不支持同音接龙。full 与 tiny 是不同词库，模型和对局都不能混用。</p></article><article class="help-card"><span class="help-icon"><svg class="icon"><use href="#i-leaf"/></svg></span><h3>怎么计步？</h3><p>你和搭子每成功接一条，步数加一。开局成语不计步。任意一方无词可接时，本局自然结束。</p><p>平均步数和最长纪录只统计自然结束的对局。你可以随时主动结束。</p></article><article class="help-card"><span class="help-icon"><svg class="icon"><use href="#i-spark"/></svg></span><h3>四种续航算法</h3><ul class="help-list"><li><strong>α-β 搜索</strong><span>教材基础对抗搜索，迭代加深优先选玩家难提前接断的路线。</span></li><li><strong>图核 Expectimax</strong><span>教材扩展期望搜索，融合有向图强连通核启发式与置换表。</span></li><li><strong>证明数 GPN-MCTS</strong><span>前沿论文广义证明数与得分上下界剪枝树搜索，善抓窄逼着通道。</span></li><li><strong>Gumbel 图策略网络</strong><span>有向图边特征双头网络配合 Sequential Halving 前瞻，安装权重后可用。</span></li></ul></article><article class="help-card"><span class="help-icon"><svg class="icon"><use href="#i-settings"/></svg></span><h3>完全在本机运行</h3><p>四种对局模式都不会调用 DeepSeek 或其他大模型 API。旧在线接口源码仅作历史保留，课程版界面和出招路由均不使用它。</p><p>Gumbel 图策略网络在 Colab 或 GPU 环境中训练完成后，将导出的权重和清单放入 models/gumbel-graph/，校验通过即可选用。</p><p class="help-small">个人设置和日志仍位于 .local；分享程序时不要附带该目录。</p></article></div></section>
+    <footer class="page-footer"><span>字有回响</span><span>一字相承，下一句由你。</span></footer>
+  </main>
+</div>
+
+<dialog id="settings-dialog" class="modal"><div class="modal-heading"><div><span class="eyebrow">本地算法，真实状态</span><h2>算法与模型状态</h2></div><button type="button" class="icon-button" data-close-dialog="settings-dialog" aria-label="关闭状态"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="algorithm-status-list" class="settings-fields"></div><p class="settings-note">前三种搜索算法可直接运行。Gumbel 图策略网络需要安装已训练的续航权重。四种算法均在本机运行。</p><div class="modal-actions"><button type="button" class="button primary" data-close-dialog="settings-dialog">知道了</button></div></dialog>
+
+<dialog id="new-game-dialog" class="modal compact-modal"><form id="new-game-form"><div class="modal-heading"><div><span class="eyebrow">再续一场文字之约</span><h2>开启新对局</h2></div><button type="button" class="icon-button" data-close-dialog="new-game-dialog" aria-label="取消新对局"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="muted" id="new-game-note">选择算法与词库，搭子将为你准备开局成语。</p><label class="block-label" for="algorithm-select">对局算法</label><select id="algorithm-select"><option value="alphabeta">α-β 搜索</option><option value="expectimax">图核 Expectimax</option><option value="gpn_mcts">证明数 GPN-MCTS</option><option value="gumbel">Gumbel 图策略网络</option></select><p class="field-note" id="algorithm-availability"></p><label class="block-label" for="dictionary-select">词库范围</label><select id="dictionary-select"><option value="full">full · 完整词库</option><option value="tiny">tiny · 小型实验词库</option></select><label class="block-label" for="opening-input">指定开局 <span class="optional-label">可选</span></label><input id="opening-input" maxlength="20" placeholder="留空，由系统挑选" autocomplete="off"><p class="field-note">开局成语不计步，随后由你先接。指定的开局成语需有可用的接法。</p><p class="inline-error" id="new-game-error" role="alert" hidden></p><div class="modal-actions"><button type="button" class="button secondary" data-close-dialog="new-game-dialog">取消</button><button type="submit" class="button primary" data-busy-disable>开始对弈</button></div></form></dialog>
+
+<dialog id="confirm-dialog" class="modal compact-modal"><div class="modal-heading"><h2 id="confirm-title">结束本局？</h2></div><p class="muted" id="confirm-description"></p><div class="modal-actions"><button class="button secondary" id="confirm-cancel">继续想想</button><button class="button primary" id="confirm-accept">确认结束</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

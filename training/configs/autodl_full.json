@@ -1,0 +1,23 @@
+{
+  "objectiveVersion": "chain-length-v1",
+  "dictionaryId": "full",
+  "profileDir": "data/profiles/full",
+  "device": "cuda",
+  "seed": 20261202,
+  "network": { "embedDim": 48, "hiddenDim": 128, "featureDim": 12 },
+  "learningRate": 0.0015,
+  "weightDecay": 0.0001,
+  "cVisit": 8.0,
+  "cScale": 1.0,
+  "halvingTopM": 8,
+  "lambda": 0.85,
+  "randomOpponentRatio": 0.5,
+  "iterations": 100,
+  "episodesPerIteration": 20,
+  "batchSize": 64,
+  "replayCapacity": 30000,
+  "updatesPerIteration": 20,
+  "maxSteps": 256,
+  "saveInterval": 5,
+  "modelId": "gumbel-graph-full"
+}

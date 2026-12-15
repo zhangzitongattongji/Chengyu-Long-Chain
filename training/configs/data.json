@@ -1,0 +1,22 @@
+{
+  "source": "data/idioms.json",
+  "outputDir": "data/profiles",
+  "seed": 20261202,
+  "split": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "profiles": {
+    "full": {
+      "enabled": true
+    },
+    "tiny": {
+      "enabled": true,
+      "wordCount": 512,
+      "minPlayableOpenings": 12,
+      "requireBranching": true,
+      "requireMultiStep": true
+    }
+  }
+}

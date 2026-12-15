@@ -1,0 +1,2 @@
+# AutoDL 可直接使用满足版本要求的预装 CUDA 版 PyTorch。
+torch>=2.2

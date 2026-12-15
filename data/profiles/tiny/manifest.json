@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "dictionaryId": "tiny",
+  "profile": "tiny",
+  "entryCount": 512,
+  "wordCount": 512,
+  "characterCount": 813,
+  "vocabHash": "2bd48a1dc13de95c8906e2cdc45f985d0491917ff3cc217e33f2397e5567161a",
+  "charHash": "d83183c1a1d0faa690343fa99d5c6cb13447344bf9afc9eada5363c2e517f15f",
+  "rulesVersion": "idiom-chain-v1",
+  "sourceFile": "data/idioms.json",
+  "sourceSha256": "e7a44c550c8d45418042cbffbeea90e9bb424c6303e282e24a94465bdbe3b2d4",
+  "prepareScriptVersion": "1.0.0",
+  "seed": 20261202,
+  "openingStats": {
+    "openingCount": 512,
+    "legalOpeningCount": 468,
+    "deadEndOpeningCount": 44,
+    "deadEndRatio": 0.0859375,
+    "branchingOpeningCount": 218,
+    "multiStepOpeningCount": 464,
+    "successorCount": {
+      "min": 0,
+      "max": 7,
+      "mean": 1.78125,
+      "histogram": {
+        "0": 44,
+        "1": 250,
+        "2": 113,
+        "3": 47,
+        "4": 26,
+        "5": 11,
+        "6": 11,
+        "7": 10
+      }
+    },
+    "splitEligibleOpeningCount": 217,
+    "splitEligibility": "legal+branching+multi-step"
+  },
+  "openingSplits": {
+    "train": {
+      "file": "openings_train.json",
+      "count": 175
+    },
+    "validation": {
+      "file": "openings_validation.json",
+      "count": 21
+    },
+    "test": {
+      "file": "openings_test.json",
+      "count": 21
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "chengyu-relay",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "description": "字有回响 · 本地成语接龙续航版",
+  "scripts": {"start": "node server.mjs", "terminal": "node terminal.mjs", "test": "node --test"},
+  "engines": {"node": ">=20"}
+}

@@ -1,0 +1,6 @@
+{
+  "device": "cpu",
+  "cpuThreads": 2,
+  "seed": 20261202,
+  "maxSteps": 256
+}
